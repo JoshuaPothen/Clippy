@@ -7,7 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		1F5C68B7083E86C89408DA12 /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = 564341E7F912CE7461FE1131 /* Lottie */; };
+		2D5A4A3D1BC59F443229F1A5 /* BuddyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F89E5C7E333860A052CBB0DE /* BuddyView.swift */; };
 		8CBE7FEAC3CEE55408193B98 /* PanelContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A2BD55852DF67290C973782 /* PanelContentView.swift */; };
+		9667076267D5A127CF9E2D1E /* idle.json in Resources */ = {isa = PBXBuildFile; fileRef = EEBB6675D71A4C479528060C /* idle.json */; };
 		EB53C53BC93D223ADE999B40 /* MacTaskBuddyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E83594E6576B8803846BFF8 /* MacTaskBuddyApp.swift */; };
 		ED76031491ABEC707ABD1C5D /* BuddyPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7ED4AE17B98B10A0AB776825 /* BuddyPanel.swift */; };
 /* End PBXBuildFile section */
@@ -17,7 +20,20 @@
 		67CF736C7F1B65BBAC13F19C /* MacTaskBuddy.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MacTaskBuddy.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		7ED4AE17B98B10A0AB776825 /* BuddyPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuddyPanel.swift; sourceTree = "<group>"; };
 		9E83594E6576B8803846BFF8 /* MacTaskBuddyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacTaskBuddyApp.swift; sourceTree = "<group>"; };
+		EEBB6675D71A4C479528060C /* idle.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = idle.json; sourceTree = "<group>"; };
+		F89E5C7E333860A052CBB0DE /* BuddyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuddyView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		2051E1B9BE4ED3FD946B836D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1F5C68B7083E86C89408DA12 /* Lottie in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		4DA581320B12813A719430DA /* Products */ = {
@@ -28,13 +44,32 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		8B833FC912EEABFCBB54EC31 /* Character */ = {
+			isa = PBXGroup;
+			children = (
+				F89E5C7E333860A052CBB0DE /* BuddyView.swift */,
+				C0213256BB21F2494D0AF6C2 /* BuddyAnimations */,
+			);
+			name = Character;
+			path = MacTaskBuddy/Character;
+			sourceTree = "<group>";
+		};
 		B6E0D9578409087FDE0CB4D7 = {
 			isa = PBXGroup;
 			children = (
 				C4FB7C771FEBDB24BFA0119C /* App */,
+				8B833FC912EEABFCBB54EC31 /* Character */,
 				D6C1913BBB15D27D8EB1C62A /* Resources */,
 				4DA581320B12813A719430DA /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		C0213256BB21F2494D0AF6C2 /* BuddyAnimations */ = {
+			isa = PBXGroup;
+			children = (
+				EEBB6675D71A4C479528060C /* idle.json */,
+			);
+			path = BuddyAnimations;
 			sourceTree = "<group>";
 		};
 		C4FB7C771FEBDB24BFA0119C /* App */ = {
@@ -64,6 +99,8 @@
 			buildConfigurationList = D2AE6CBBB78F8E117CEAF7B1 /* Build configuration list for PBXNativeTarget "MacTaskBuddy" */;
 			buildPhases = (
 				2D3A6631407CB8CF73EDC5AD /* Sources */,
+				940A83F2A6E0FC950425A303 /* Resources */,
+				2051E1B9BE4ED3FD946B836D /* Frameworks */,
 			);
 			buildRules = (
 			);
@@ -71,6 +108,7 @@
 			);
 			name = MacTaskBuddy;
 			packageProductDependencies = (
+				564341E7F912CE7461FE1131 /* Lottie */,
 			);
 			productName = MacTaskBuddy;
 			productReference = 67CF736C7F1B65BBAC13F19C /* MacTaskBuddy.app */;
@@ -99,6 +137,9 @@
 			);
 			mainGroup = B6E0D9578409087FDE0CB4D7;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				7BF87C19842669522272C70D /* XCRemoteSwiftPackageReference "lottie-ios" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 4DA581320B12813A719430DA /* Products */;
 			projectDirPath = "";
@@ -109,12 +150,24 @@
 		};
 /* End PBXProject section */
 
+/* Begin PBXResourcesBuildPhase section */
+		940A83F2A6E0FC950425A303 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9667076267D5A127CF9E2D1E /* idle.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		2D3A6631407CB8CF73EDC5AD /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				ED76031491ABEC707ABD1C5D /* BuddyPanel.swift in Sources */,
+				2D5A4A3D1BC59F443229F1A5 /* BuddyView.swift in Sources */,
 				EB53C53BC93D223ADE999B40 /* MacTaskBuddyApp.swift in Sources */,
 				8CBE7FEAC3CEE55408193B98 /* PanelContentView.swift in Sources */,
 			);
@@ -308,6 +361,25 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		7BF87C19842669522272C70D /* XCRemoteSwiftPackageReference "lottie-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/airbnb/lottie-ios";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 4.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		564341E7F912CE7461FE1131 /* Lottie */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7BF87C19842669522272C70D /* XCRemoteSwiftPackageReference "lottie-ios" */;
+			productName = Lottie;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 3BD3FE96ACC3A7A68C1A9393 /* Project object */;
 }

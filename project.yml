@@ -3,13 +3,21 @@ options:
   bundleIdPrefix: com.joshuapothen
   deploymentTarget:
     macOS: "14.0"
+packages:
+  Lottie:
+    url: https://github.com/airbnb/lottie-ios
+    from: "4.0.0"
 targets:
   MacTaskBuddy:
     type: application
     platform: macOS
     sources:
       - path: MacTaskBuddy/App
+      - path: MacTaskBuddy/Character
       - path: MacTaskBuddy/Resources
+    dependencies:
+      - package: Lottie
+        product: Lottie
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.joshuapothen.MacTaskBuddy
