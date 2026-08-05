@@ -14,6 +14,7 @@
 		3D27702982D96F2ABE85283B /* nagging.json in Resources */ = {isa = PBXBuildFile; fileRef = E56D38A4F85699CBFDCC721A /* nagging.json */; };
 		4B51E674972DA6C14048BD2F /* focused.json in Resources */ = {isa = PBXBuildFile; fileRef = 997A3CA039E8D97977546A90 /* focused.json */; };
 		4F44230DDEF30DF8341C63C5 /* DataStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D17D20426DFF29F522F64F /* DataStore.swift */; };
+		68D0C8BC10C1AF3069FC8743 /* GlassControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 171DB84EC35CF61B1579EC71 /* GlassControls.swift */; };
 		73772AC04D6471F7EDE1C664 /* PomodoroModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27B4BB4631ED9788A290585A /* PomodoroModel.swift */; };
 		7B57989979BF029155CAFB60 /* celebrate.json in Resources */ = {isa = PBXBuildFile; fileRef = 5CCFF12018688B8DA4877471 /* celebrate.json */; };
 		84A1473B9F83438E7E9F2797 /* PomodoroRingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A87630D00532AAE94D8DC547 /* PomodoroRingView.swift */; };
@@ -31,6 +32,7 @@
 
 /* Begin PBXFileReference section */
 		0DD977B9BF649E7ED94C90CD /* ReminderDueWatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderDueWatcher.swift; sourceTree = "<group>"; };
+		171DB84EC35CF61B1579EC71 /* GlassControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassControls.swift; sourceTree = "<group>"; };
 		1A2BD55852DF67290C973782 /* PanelContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanelContentView.swift; sourceTree = "<group>"; };
 		24CA6D1537F5BA422FD606E8 /* AppStateStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStateStore.swift; sourceTree = "<group>"; };
 		27B4BB4631ED9788A290585A /* PomodoroModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PomodoroModel.swift; sourceTree = "<group>"; };
@@ -144,6 +146,7 @@
 			isa = PBXGroup;
 			children = (
 				7ED4AE17B98B10A0AB776825 /* BuddyPanel.swift */,
+				171DB84EC35CF61B1579EC71 /* GlassControls.swift */,
 				9E83594E6576B8803846BFF8 /* MacTaskBuddyApp.swift */,
 				1A2BD55852DF67290C973782 /* PanelContentView.swift */,
 				BBB827ACCCE75D57F4BC6447 /* PanelLayout.swift */,
@@ -245,6 +248,7 @@
 				2D5A4A3D1BC59F443229F1A5 /* BuddyView.swift in Sources */,
 				4F44230DDEF30DF8341C63C5 /* DataStore.swift in Sources */,
 				8F7C54D0EBA51690C185F38A /* DrawerView.swift in Sources */,
+				68D0C8BC10C1AF3069FC8743 /* GlassControls.swift in Sources */,
 				EB53C53BC93D223ADE999B40 /* MacTaskBuddyApp.swift in Sources */,
 				8CBE7FEAC3CEE55408193B98 /* PanelContentView.swift in Sources */,
 				F7F593AF03CFBEA2826B6826 /* PanelLayout.swift in Sources */,

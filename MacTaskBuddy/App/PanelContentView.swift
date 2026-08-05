@@ -2,8 +2,6 @@ import SwiftUI
 
 /// Double-tap toggles click-through so the behavior stays verifiable without a debugger.
 struct PanelContentView: View {
-    // Short session for manual verification of the timer -> animation bridge.
-    // Swap back to a real session length once session config UI exists.
     @StateObject private var pomodoro: PomodoroModel
     @StateObject private var stateMachine: BuddyStateMachine
     @StateObject private var reminderWatcher: ReminderDueWatcher
@@ -11,11 +9,16 @@ struct PanelContentView: View {
     @State private var clickThrough = false
     @State private var isDrawerExpanded: Bool
 
+    private static let sessionPresets: [Double] = [5, 15, 25, 45]
+
     init() {
         let machine = BuddyStateMachine()
         _stateMachine = StateObject(wrappedValue: machine)
         _reminderWatcher = StateObject(wrappedValue: ReminderDueWatcher(stateMachine: machine))
-        _pomodoro = StateObject(wrappedValue: PomodoroModel(sessionLength: 6, initialProgress: AppStateStore.pomodoroProgress))
+        _pomodoro = StateObject(wrappedValue: PomodoroModel(
+            sessionLength: AppStateStore.pomodoroSessionMinutes * 60,
+            initialProgress: AppStateStore.pomodoroProgress
+        ))
         _isDrawerExpanded = State(initialValue: AppStateStore.isDrawerExpanded)
     }
 
@@ -36,28 +39,56 @@ struct PanelContentView: View {
                 )
             }
 
-            HStack(spacing: 16) {
-                Button(pomodoro.isRunning ? "Pause" : "Start") {
-                    if pomodoro.isRunning {
-                        pomodoro.pause()
-                        stateMachine.pomodoroPausedOrReset()
-                    } else {
-                        pomodoro.start()
-                        stateMachine.pomodoroStarted()
+            GlassPanel {
+                HStack(spacing: 14) {
+                    GlassIconButton(
+                        systemName: pomodoro.isRunning ? "pause.fill" : "play.fill",
+                        isProminent: true
+                    ) {
+                        if pomodoro.isRunning {
+                            pomodoro.pause()
+                            stateMachine.pomodoroPausedOrReset()
+                        } else {
+                            pomodoro.start()
+                            stateMachine.pomodoroStarted()
+                        }
                     }
-                }
-                Button("Reset") {
-                    pomodoro.reset()
-                    stateMachine.pomodoroPausedOrReset()
+                    GlassIconButton(systemName: "arrow.counterclockwise") {
+                        pomodoro.reset()
+                        stateMachine.pomodoroPausedOrReset()
+                    }
+                    Menu {
+                        ForEach(Self.sessionPresets, id: \.self) { minutes in
+                            Button("\(Int(minutes)) min") {
+                                pomodoro.setSessionLength(minutes * 60)
+                                stateMachine.pomodoroPausedOrReset()
+                                AppStateStore.pomodoroSessionMinutes = minutes
+                            }
+                        }
+                    } label: {
+                        Image(systemName: "timer")
+                            .font(.system(size: 14, weight: .semibold))
+                            .frame(width: 32, height: 32)
+                    }
+                    .menuStyle(.borderlessButton)
+                    .frame(width: 32, height: 32)
+                    .background(.ultraThinMaterial, in: Circle())
+                    .disabled(pomodoro.isRunning)
                 }
             }
 
             // Global idle-detection needs Accessibility permission and is out of scope
             // for v1 (see plan Phase 6 notes), so Sleep/Wake stay as manual stand-ins
             // for that branch of the state machine rather than a temporary placeholder.
-            HStack(spacing: 10) {
-                Button("Sleep") { stateMachine.idleTimeoutReached() }
-                Button("Wake") { stateMachine.userBecameActive() }
+            GlassPanel {
+                HStack(spacing: 14) {
+                    GlassIconButton(systemName: "moon.zzz.fill") {
+                        stateMachine.idleTimeoutReached()
+                    }
+                    GlassIconButton(systemName: "sun.max.fill") {
+                        stateMachine.userBecameActive()
+                    }
+                }
             }
 
             Divider()
@@ -66,6 +97,7 @@ struct PanelContentView: View {
         }
         .padding(16)
         .frame(width: PanelLayout.width, height: isDrawerExpanded ? PanelLayout.expandedHeight : PanelLayout.collapsedHeight)
+        .animation(.easeInOut(duration: BuddyPanel.resizeAnimationDuration), value: isDrawerExpanded)
         .onChange(of: pomodoro.didComplete) { _, didComplete in
             guard didComplete else { return }
             stateMachine.pomodoroCompleted()

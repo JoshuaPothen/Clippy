@@ -5,8 +5,7 @@ final class PomodoroModel: ObservableObject {
     @Published private(set) var progress: Double = 0
     @Published private(set) var isRunning = false
     @Published private(set) var didComplete = false
-
-    let sessionLength: TimeInterval
+    @Published private(set) var sessionLength: TimeInterval
 
     private var timer: Timer?
     private var elapsed: TimeInterval = 0
@@ -40,6 +39,13 @@ final class PomodoroModel: ObservableObject {
         elapsed = 0
         progress = 0
         didComplete = false
+    }
+
+    /// Changing the session length always pauses and resets — a running countdown
+    /// changing length out from under the user would be confusing.
+    func setSessionLength(_ newLength: TimeInterval) {
+        sessionLength = newLength
+        reset()
     }
 
     /// Called by the view once it has reacted to a completed session (e.g. finished the celebrate animation).

@@ -15,6 +15,7 @@ enum AppStateStore {
         static let isDrawerExpanded = "isDrawerExpanded"
         static let lastActiveProjectID = "lastActiveProjectID"
         static let pomodoroProgress = "pomodoroProgress"
+        static let pomodoroSessionMinutes = "pomodoroSessionMinutes"
     }
 
     static var panelOrigin: CGPoint? {
@@ -43,5 +44,13 @@ enum AppStateStore {
     static var pomodoroProgress: Double {
         get { defaults.double(forKey: Key.pomodoroProgress) }
         set { defaults.set(newValue, forKey: Key.pomodoroProgress) }
+    }
+
+    static var pomodoroSessionMinutes: Double {
+        get {
+            let stored = defaults.double(forKey: Key.pomodoroSessionMinutes)
+            return stored > 0 ? stored : 25
+        }
+        set { defaults.set(newValue, forKey: Key.pomodoroSessionMinutes) }
     }
 }
