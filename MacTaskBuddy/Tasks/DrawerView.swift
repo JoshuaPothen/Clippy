@@ -118,6 +118,7 @@ private struct ProjectRow: View {
             } label: {
                 HStack {
                     Text(project.name)
+                        .font(.system(size: 13, weight: .bold))
                     Spacer()
                     GlassIconButton(systemName: "plus") {
                         isExpanded = true
