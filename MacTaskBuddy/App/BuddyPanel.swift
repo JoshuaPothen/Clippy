@@ -29,4 +29,21 @@ final class BuddyPanel: NSPanel {
     func setClickThrough(_ enabled: Bool) {
         ignoresMouseEvents = enabled
     }
+
+    /// Grows/shrinks the panel to match the drawer's collapsed/expanded content height.
+    /// Keeps the bottom-left origin fixed so the window grows upward, away from the Dock.
+    func setContentHeight(_ height: CGFloat, animated: Bool) {
+        var newFrame = frame
+        newFrame.size.height = height
+
+        if animated {
+            NSAnimationContext.runAnimationGroup { context in
+                context.duration = 0.25
+                context.allowsImplicitAnimation = true
+                animator().setFrame(newFrame, display: true)
+            }
+        } else {
+            setFrame(newFrame, display: true)
+        }
+    }
 }

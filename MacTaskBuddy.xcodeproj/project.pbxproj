@@ -10,16 +10,21 @@
 		1F5C68B7083E86C89408DA12 /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = 564341E7F912CE7461FE1131 /* Lottie */; };
 		291FA70E54B88BA88A8605AC /* BuddyStateMachine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 592EB0880618F7D9423956E1 /* BuddyStateMachine.swift */; };
 		2D5A4A3D1BC59F443229F1A5 /* BuddyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F89E5C7E333860A052CBB0DE /* BuddyView.swift */; };
+		3A327852AB4AC2EBE04E7C8F /* ProjectModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86F10361FBA3397D76AE85D0 /* ProjectModel.swift */; };
 		3D27702982D96F2ABE85283B /* nagging.json in Resources */ = {isa = PBXBuildFile; fileRef = E56D38A4F85699CBFDCC721A /* nagging.json */; };
 		4B51E674972DA6C14048BD2F /* focused.json in Resources */ = {isa = PBXBuildFile; fileRef = 997A3CA039E8D97977546A90 /* focused.json */; };
+		4F44230DDEF30DF8341C63C5 /* DataStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D17D20426DFF29F522F64F /* DataStore.swift */; };
 		73772AC04D6471F7EDE1C664 /* PomodoroModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27B4BB4631ED9788A290585A /* PomodoroModel.swift */; };
 		7B57989979BF029155CAFB60 /* celebrate.json in Resources */ = {isa = PBXBuildFile; fileRef = 5CCFF12018688B8DA4877471 /* celebrate.json */; };
 		84A1473B9F83438E7E9F2797 /* PomodoroRingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A87630D00532AAE94D8DC547 /* PomodoroRingView.swift */; };
 		8CBE7FEAC3CEE55408193B98 /* PanelContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A2BD55852DF67290C973782 /* PanelContentView.swift */; };
+		8F7C54D0EBA51690C185F38A /* DrawerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2D51CB87ECAA6B30A5EEFCA /* DrawerView.swift */; };
 		9667076267D5A127CF9E2D1E /* idle.json in Resources */ = {isa = PBXBuildFile; fileRef = EEBB6675D71A4C479528060C /* idle.json */; };
+		A72FAA544C5AB14B632EF0CA /* ReminderModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F3A60410813FF5DE173C42B /* ReminderModel.swift */; };
 		EB53C53BC93D223ADE999B40 /* MacTaskBuddyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E83594E6576B8803846BFF8 /* MacTaskBuddyApp.swift */; };
 		EC59F2EF5A73D0120EA49C7F /* sleeping.json in Resources */ = {isa = PBXBuildFile; fileRef = 63B7A76573571C008F9A0842 /* sleeping.json */; };
 		ED76031491ABEC707ABD1C5D /* BuddyPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7ED4AE17B98B10A0AB776825 /* BuddyPanel.swift */; };
+		F7F593AF03CFBEA2826B6826 /* PanelLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBB827ACCCE75D57F4BC6447 /* PanelLayout.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -27,13 +32,18 @@
 		27B4BB4631ED9788A290585A /* PomodoroModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PomodoroModel.swift; sourceTree = "<group>"; };
 		592EB0880618F7D9423956E1 /* BuddyStateMachine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuddyStateMachine.swift; sourceTree = "<group>"; };
 		5CCFF12018688B8DA4877471 /* celebrate.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = celebrate.json; sourceTree = "<group>"; };
+		5F3A60410813FF5DE173C42B /* ReminderModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderModel.swift; sourceTree = "<group>"; };
 		63B7A76573571C008F9A0842 /* sleeping.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = sleeping.json; sourceTree = "<group>"; };
 		67CF736C7F1B65BBAC13F19C /* MacTaskBuddy.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MacTaskBuddy.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		7ED4AE17B98B10A0AB776825 /* BuddyPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuddyPanel.swift; sourceTree = "<group>"; };
+		86F10361FBA3397D76AE85D0 /* ProjectModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectModel.swift; sourceTree = "<group>"; };
 		997A3CA039E8D97977546A90 /* focused.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = focused.json; sourceTree = "<group>"; };
 		9E83594E6576B8803846BFF8 /* MacTaskBuddyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacTaskBuddyApp.swift; sourceTree = "<group>"; };
 		A87630D00532AAE94D8DC547 /* PomodoroRingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PomodoroRingView.swift; sourceTree = "<group>"; };
+		BBB827ACCCE75D57F4BC6447 /* PanelLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanelLayout.swift; sourceTree = "<group>"; };
+		E2D51CB87ECAA6B30A5EEFCA /* DrawerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DrawerView.swift; sourceTree = "<group>"; };
 		E56D38A4F85699CBFDCC721A /* nagging.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = nagging.json; sourceTree = "<group>"; };
+		E5D17D20426DFF29F522F64F /* DataStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataStore.swift; sourceTree = "<group>"; };
 		EEBB6675D71A4C479528060C /* idle.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = idle.json; sourceTree = "<group>"; };
 		F89E5C7E333860A052CBB0DE /* BuddyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuddyView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -69,6 +79,26 @@
 			path = MacTaskBuddy/Character;
 			sourceTree = "<group>";
 		};
+		A8980E0BCF6B2CA92B24F8E0 /* Persistence */ = {
+			isa = PBXGroup;
+			children = (
+				E5D17D20426DFF29F522F64F /* DataStore.swift */,
+			);
+			name = Persistence;
+			path = MacTaskBuddy/Persistence;
+			sourceTree = "<group>";
+		};
+		AA87D2BC5267EBF53DFD4980 /* Tasks */ = {
+			isa = PBXGroup;
+			children = (
+				E2D51CB87ECAA6B30A5EEFCA /* DrawerView.swift */,
+				86F10361FBA3397D76AE85D0 /* ProjectModel.swift */,
+				5F3A60410813FF5DE173C42B /* ReminderModel.swift */,
+			);
+			name = Tasks;
+			path = MacTaskBuddy/Tasks;
+			sourceTree = "<group>";
+		};
 		B433137F934EF4FF892E4606 /* Pomodoro */ = {
 			isa = PBXGroup;
 			children = (
@@ -84,8 +114,10 @@
 			children = (
 				C4FB7C771FEBDB24BFA0119C /* App */,
 				8B833FC912EEABFCBB54EC31 /* Character */,
+				A8980E0BCF6B2CA92B24F8E0 /* Persistence */,
 				B433137F934EF4FF892E4606 /* Pomodoro */,
 				D6C1913BBB15D27D8EB1C62A /* Resources */,
+				AA87D2BC5267EBF53DFD4980 /* Tasks */,
 				4DA581320B12813A719430DA /* Products */,
 			);
 			sourceTree = "<group>";
@@ -108,6 +140,7 @@
 				7ED4AE17B98B10A0AB776825 /* BuddyPanel.swift */,
 				9E83594E6576B8803846BFF8 /* MacTaskBuddyApp.swift */,
 				1A2BD55852DF67290C973782 /* PanelContentView.swift */,
+				BBB827ACCCE75D57F4BC6447 /* PanelLayout.swift */,
 			);
 			name = App;
 			path = MacTaskBuddy/App;
@@ -203,10 +236,15 @@
 				ED76031491ABEC707ABD1C5D /* BuddyPanel.swift in Sources */,
 				291FA70E54B88BA88A8605AC /* BuddyStateMachine.swift in Sources */,
 				2D5A4A3D1BC59F443229F1A5 /* BuddyView.swift in Sources */,
+				4F44230DDEF30DF8341C63C5 /* DataStore.swift in Sources */,
+				8F7C54D0EBA51690C185F38A /* DrawerView.swift in Sources */,
 				EB53C53BC93D223ADE999B40 /* MacTaskBuddyApp.swift in Sources */,
 				8CBE7FEAC3CEE55408193B98 /* PanelContentView.swift in Sources */,
+				F7F593AF03CFBEA2826B6826 /* PanelLayout.swift in Sources */,
 				73772AC04D6471F7EDE1C664 /* PomodoroModel.swift in Sources */,
 				84A1473B9F83438E7E9F2797 /* PomodoroRingView.swift in Sources */,
+				3A327852AB4AC2EBE04E7C8F /* ProjectModel.swift in Sources */,
+				A72FAA544C5AB14B632EF0CA /* ReminderModel.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

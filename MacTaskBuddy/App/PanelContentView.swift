@@ -7,6 +7,7 @@ struct PanelContentView: View {
     @StateObject private var pomodoro = PomodoroModel(sessionLength: 6)
     @StateObject private var stateMachine = BuddyStateMachine()
     @State private var clickThrough = false
+    @State private var isDrawerExpanded = false
 
     var body: some View {
         VStack(spacing: 12) {
@@ -49,17 +50,25 @@ struct PanelContentView: View {
                 Button("Sleep") { stateMachine.idleTimeoutReached() }
                 Button("Wake") { stateMachine.userBecameActive() }
             }
+
+            Divider()
+
+            DrawerView(isExpanded: $isDrawerExpanded)
         }
         .padding(16)
-        .frame(width: 200, height: 300)
+        .frame(width: PanelLayout.width, height: isDrawerExpanded ? PanelLayout.expandedHeight : PanelLayout.collapsedHeight)
         .onChange(of: pomodoro.didComplete) { _, didComplete in
             guard didComplete else { return }
             stateMachine.pomodoroCompleted()
             pomodoro.acknowledgeCompletion()
+        }
+        .onChange(of: isDrawerExpanded) { _, isExpanded in
+            NotificationCenter.default.post(name: .buddyDrawerToggled, object: isExpanded)
         }
     }
 }
 
 extension Notification.Name {
     static let buddyClickThroughToggled = Notification.Name("buddyClickThroughToggled")
+    static let buddyDrawerToggled = Notification.Name("buddyDrawerToggled")
 }

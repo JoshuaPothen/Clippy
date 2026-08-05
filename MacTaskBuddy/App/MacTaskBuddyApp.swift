@@ -26,8 +26,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory)
 
-        let panel = BuddyPanel(contentRect: NSRect(x: 200, y: 160, width: 200, height: 260))
-        panel.contentView = FirstClickHostingView(rootView: PanelContentView())
+        let panel = BuddyPanel(contentRect: NSRect(
+            x: 200,
+            y: 160,
+            width: PanelLayout.width,
+            height: PanelLayout.collapsedHeight
+        ))
+        panel.contentView = FirstClickHostingView(
+            rootView: PanelContentView().modelContainer(DataStore.container)
+        )
         panel.orderFrontRegardless()
         self.panel = panel
 
@@ -38,6 +45,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         ) { [weak panel] note in
             guard let enabled = note.object as? Bool else { return }
             panel?.setClickThrough(enabled)
+        }
+
+        NotificationCenter.default.addObserver(
+            forName: .buddyDrawerToggled,
+            object: nil,
+            queue: .main
+        ) { [weak panel] note in
+            guard let isExpanded = note.object as? Bool else { return }
+            let height = isExpanded ? PanelLayout.expandedHeight : PanelLayout.collapsedHeight
+            panel?.setContentHeight(height, animated: true)
         }
     }
 }
