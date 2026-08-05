@@ -8,6 +8,7 @@ struct PanelContentView: View {
     @Environment(\.modelContext) private var modelContext
     @State private var clickThrough = false
     @State private var isDrawerExpanded: Bool
+    @State private var isAddingProject = false
 
     private static let sessionPresets: [Double] = [5, 15, 25, 45]
 
@@ -77,23 +78,22 @@ struct PanelContentView: View {
                 }
             }
 
-            // Global idle-detection needs Accessibility permission and is out of scope
-            // for v1 (see plan Phase 6 notes), so Sleep/Wake stay as manual stand-ins
-            // for that branch of the state machine rather than a temporary placeholder.
+            // BuddyStateMachine.idleTimeoutReached()/userBecameActive() (the "sleeping"
+            // state) aren't wired to anything yet — real idle-detection needs Accessibility
+            // permission and is out of scope for v1 per the plan. No UI trigger for now.
             GlassPanel {
                 HStack(spacing: 14) {
-                    GlassIconButton(systemName: "moon.zzz.fill") {
-                        stateMachine.idleTimeoutReached()
+                    GlassIconButton(systemName: "folder.fill", isProminent: isDrawerExpanded) {
+                        isDrawerExpanded.toggle()
                     }
-                    GlassIconButton(systemName: "sun.max.fill") {
-                        stateMachine.userBecameActive()
+                    GlassIconButton(systemName: "plus") {
+                        isDrawerExpanded = true
+                        isAddingProject = true
                     }
                 }
             }
 
-            Divider()
-
-            DrawerView(isExpanded: $isDrawerExpanded)
+            DrawerView(isExpanded: $isDrawerExpanded, isAddingProject: $isAddingProject)
         }
         .padding(16)
         .frame(width: PanelLayout.width, height: isDrawerExpanded ? PanelLayout.expandedHeight : PanelLayout.collapsedHeight)

@@ -3,50 +3,30 @@ import SwiftData
 
 struct DrawerView: View {
     @Binding var isExpanded: Bool
+    @Binding var isAddingProject: Bool
     @Query(sort: \Project.createdAt) private var projects: [Project]
     @Environment(\.modelContext) private var modelContext
-    @State private var isAddingProject = false
     @State private var newProjectName = ""
     // Only one project's reminders show at a time; whichever is open is "the last active
     // project" and is restored on next launch.
     @State private var expandedProjectID: UUID?
 
-    init(isExpanded: Binding<Bool>) {
+    init(isExpanded: Binding<Bool>, isAddingProject: Binding<Bool>) {
         _isExpanded = isExpanded
+        _isAddingProject = isAddingProject
         _expandedProjectID = State(initialValue: AppStateStore.lastActiveProjectID)
     }
 
     var body: some View {
         VStack(spacing: 8) {
-            Button {
-                isExpanded.toggle()
-            } label: {
-                HStack {
-                    Text("Projects")
-                        .font(.caption.bold())
-                    Spacer()
-                    Image(systemName: isExpanded ? "chevron.down" : "chevron.up")
-                }
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-
             if isExpanded {
                 VStack(spacing: 6) {
-                    HStack {
-                        if isAddingProject {
+                    if isAddingProject {
+                        HStack {
                             TextField("New project", text: $newProjectName)
                                 .textFieldStyle(.roundedBorder)
                                 .onSubmit(addProject)
-                        }
-                        GlassIconButton(systemName: isAddingProject ? "checkmark" : "plus") {
-                            if isAddingProject {
-                                addProject()
-                            } else {
-                                isAddingProject = true
-                            }
-                        }
-                        if isAddingProject {
+                            GlassIconButton(systemName: "checkmark", action: addProject)
                             GlassIconButton(systemName: "xmark") {
                                 isAddingProject = false
                                 newProjectName = ""
