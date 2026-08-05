@@ -1,5 +1,12 @@
 import SwiftUI
 
+/// Non-activating panels never become key, which makes AppKit treat every click as a
+/// "first click" that only activates the window instead of reaching the control (e.g. Button).
+/// Accepting first mouse lets buttons/taps work immediately without stealing key status.
+final class FirstClickHostingView<Content: View>: NSHostingView<Content> {
+    override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
+}
+
 @main
 struct MacTaskBuddyApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
@@ -19,8 +26,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory)
 
-        let panel = BuddyPanel(contentRect: NSRect(x: 200, y: 200, width: 160, height: 160))
-        panel.contentView = NSHostingView(rootView: PanelContentView())
+        let panel = BuddyPanel(contentRect: NSRect(x: 200, y: 160, width: 200, height: 260))
+        panel.contentView = FirstClickHostingView(rootView: PanelContentView())
         panel.orderFrontRegardless()
         self.panel = panel
 

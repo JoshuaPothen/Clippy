@@ -9,6 +9,9 @@
 /* Begin PBXBuildFile section */
 		1F5C68B7083E86C89408DA12 /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = 564341E7F912CE7461FE1131 /* Lottie */; };
 		2D5A4A3D1BC59F443229F1A5 /* BuddyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F89E5C7E333860A052CBB0DE /* BuddyView.swift */; };
+		73772AC04D6471F7EDE1C664 /* PomodoroModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27B4BB4631ED9788A290585A /* PomodoroModel.swift */; };
+		7B57989979BF029155CAFB60 /* celebrate.json in Resources */ = {isa = PBXBuildFile; fileRef = 5CCFF12018688B8DA4877471 /* celebrate.json */; };
+		84A1473B9F83438E7E9F2797 /* PomodoroRingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A87630D00532AAE94D8DC547 /* PomodoroRingView.swift */; };
 		8CBE7FEAC3CEE55408193B98 /* PanelContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A2BD55852DF67290C973782 /* PanelContentView.swift */; };
 		9667076267D5A127CF9E2D1E /* idle.json in Resources */ = {isa = PBXBuildFile; fileRef = EEBB6675D71A4C479528060C /* idle.json */; };
 		EB53C53BC93D223ADE999B40 /* MacTaskBuddyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E83594E6576B8803846BFF8 /* MacTaskBuddyApp.swift */; };
@@ -17,9 +20,12 @@
 
 /* Begin PBXFileReference section */
 		1A2BD55852DF67290C973782 /* PanelContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanelContentView.swift; sourceTree = "<group>"; };
+		27B4BB4631ED9788A290585A /* PomodoroModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PomodoroModel.swift; sourceTree = "<group>"; };
+		5CCFF12018688B8DA4877471 /* celebrate.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = celebrate.json; sourceTree = "<group>"; };
 		67CF736C7F1B65BBAC13F19C /* MacTaskBuddy.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MacTaskBuddy.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		7ED4AE17B98B10A0AB776825 /* BuddyPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuddyPanel.swift; sourceTree = "<group>"; };
 		9E83594E6576B8803846BFF8 /* MacTaskBuddyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacTaskBuddyApp.swift; sourceTree = "<group>"; };
+		A87630D00532AAE94D8DC547 /* PomodoroRingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PomodoroRingView.swift; sourceTree = "<group>"; };
 		EEBB6675D71A4C479528060C /* idle.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = idle.json; sourceTree = "<group>"; };
 		F89E5C7E333860A052CBB0DE /* BuddyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuddyView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -54,11 +60,22 @@
 			path = MacTaskBuddy/Character;
 			sourceTree = "<group>";
 		};
+		B433137F934EF4FF892E4606 /* Pomodoro */ = {
+			isa = PBXGroup;
+			children = (
+				27B4BB4631ED9788A290585A /* PomodoroModel.swift */,
+				A87630D00532AAE94D8DC547 /* PomodoroRingView.swift */,
+			);
+			name = Pomodoro;
+			path = MacTaskBuddy/Pomodoro;
+			sourceTree = "<group>";
+		};
 		B6E0D9578409087FDE0CB4D7 = {
 			isa = PBXGroup;
 			children = (
 				C4FB7C771FEBDB24BFA0119C /* App */,
 				8B833FC912EEABFCBB54EC31 /* Character */,
+				B433137F934EF4FF892E4606 /* Pomodoro */,
 				D6C1913BBB15D27D8EB1C62A /* Resources */,
 				4DA581320B12813A719430DA /* Products */,
 			);
@@ -67,6 +84,7 @@
 		C0213256BB21F2494D0AF6C2 /* BuddyAnimations */ = {
 			isa = PBXGroup;
 			children = (
+				5CCFF12018688B8DA4877471 /* celebrate.json */,
 				EEBB6675D71A4C479528060C /* idle.json */,
 			);
 			path = BuddyAnimations;
@@ -155,6 +173,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7B57989979BF029155CAFB60 /* celebrate.json in Resources */,
 				9667076267D5A127CF9E2D1E /* idle.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -170,6 +189,8 @@
 				2D5A4A3D1BC59F443229F1A5 /* BuddyView.swift in Sources */,
 				EB53C53BC93D223ADE999B40 /* MacTaskBuddyApp.swift in Sources */,
 				8CBE7FEAC3CEE55408193B98 /* PanelContentView.swift in Sources */,
+				73772AC04D6471F7EDE1C664 /* PomodoroModel.swift in Sources */,
+				84A1473B9F83438E7E9F2797 /* PomodoroRingView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

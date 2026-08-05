@@ -14,6 +14,7 @@ targets:
     sources:
       - path: MacTaskBuddy/App
       - path: MacTaskBuddy/Character
+      - path: MacTaskBuddy/Pomodoro
       - path: MacTaskBuddy/Resources
     dependencies:
       - package: Lottie
