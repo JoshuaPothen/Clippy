@@ -1,4 +1,5 @@
 import Foundation
+import AppKit
 
 @MainActor
 final class PomodoroModel: ObservableObject {
@@ -59,6 +60,7 @@ final class PomodoroModel: ObservableObject {
         if progress >= 1 {
             pause()
             didComplete = true
+            NSSound(named: "Glass")?.play()
         }
     }
 }
