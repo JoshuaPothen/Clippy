@@ -55,4 +55,18 @@ final class BuddyPanel: NSPanel {
             setFrame(newFrame, display: true)
         }
     }
+
+    /// The height needed for the panel's top edge to stay put while its bottom edge
+    /// reaches the bottom of the screen's visible area (i.e. above the Dock).
+    func expandedHeightFillingScreen() -> CGFloat {
+        let topY = frame.origin.y + frame.size.height
+        return Self.expandedHeightFillingScreen(topY: topY, x: frame.origin.x + frame.size.width / 2)
+    }
+
+    static func expandedHeightFillingScreen(topY: CGFloat, x: CGFloat) -> CGFloat {
+        let point = CGPoint(x: x, y: topY - 1)
+        let screen = NSScreen.screens.first { $0.frame.contains(point) } ?? NSScreen.main
+        let visibleMinY = screen?.visibleFrame.minY ?? 0
+        return max(PanelLayout.collapsedHeight, topY - visibleMinY)
+    }
 }

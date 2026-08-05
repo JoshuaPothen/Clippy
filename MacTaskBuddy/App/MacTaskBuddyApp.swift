@@ -31,11 +31,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         UNUserNotificationCenter.current().delegate = self
 
         let isDrawerExpanded = AppStateStore.isDrawerExpanded
-        let panelSize = CGSize(
-            width: PanelLayout.width,
-            height: isDrawerExpanded ? PanelLayout.expandedHeight : PanelLayout.collapsedHeight
-        )
-        let origin = Self.restorableOrigin(size: panelSize)
+        let collapsedSize = CGSize(width: PanelLayout.width, height: PanelLayout.collapsedHeight)
+        let origin = Self.restorableOrigin(size: collapsedSize)
+        let height = isDrawerExpanded
+            ? BuddyPanel.expandedHeightFillingScreen(
+                topY: origin.y + collapsedSize.height,
+                x: origin.x + collapsedSize.width / 2
+            )
+            : PanelLayout.collapsedHeight
+        let panelSize = CGSize(width: PanelLayout.width, height: height)
 
         let panel = BuddyPanel(contentRect: NSRect(origin: origin, size: panelSize))
         panel.contentView = FirstClickHostingView(
@@ -61,9 +65,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             object: nil,
             queue: .main
         ) { [weak panel] note in
-            guard let isExpanded = note.object as? Bool else { return }
-            let height = isExpanded ? PanelLayout.expandedHeight : PanelLayout.collapsedHeight
-            panel?.setContentHeight(height, animated: true)
+            guard let isExpanded = note.object as? Bool, let panel else { return }
+            let height = isExpanded ? panel.expandedHeightFillingScreen() : PanelLayout.collapsedHeight
+            panel.setContentHeight(height, animated: true)
         }
     }
 

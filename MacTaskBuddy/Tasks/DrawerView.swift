@@ -50,6 +50,8 @@ struct DrawerView: View {
                             }
                         }
                     }
+                    .scrollIndicators(.hidden)
+                    .frame(maxHeight: .infinity)
                 }
             }
         }

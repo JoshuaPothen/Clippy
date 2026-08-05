@@ -96,7 +96,10 @@ struct PanelContentView: View {
             DrawerView(isExpanded: $isDrawerExpanded, isAddingProject: $isAddingProject)
         }
         .padding(16)
-        .frame(width: PanelLayout.width, height: isDrawerExpanded ? PanelLayout.expandedHeight : PanelLayout.collapsedHeight)
+        .frame(width: PanelLayout.width)
+        // No fixed expanded height — the window itself is resized (by BuddyPanel, down to
+        // the bottom of the screen) and this just fills whatever height it's given.
+        .frame(maxHeight: isDrawerExpanded ? .infinity : PanelLayout.collapsedHeight, alignment: .top)
         .animation(.easeInOut(duration: BuddyPanel.resizeAnimationDuration), value: isDrawerExpanded)
         .onChange(of: pomodoro.didComplete) { _, didComplete in
             guard didComplete else { return }
