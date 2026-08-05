@@ -83,7 +83,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func setUpStatusItem() {
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-        let icon = NSImage(systemSymbolName: "face.smiling", accessibilityDescription: "MacTaskBuddy")
+        let icon = NSImage(systemSymbolName: "face.smiling", accessibilityDescription: "Task Buddy")
         icon?.isTemplate = true
         item.button?.image = icon
 
@@ -112,7 +112,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         showCountdownMenuItem = countdownItem
 
         menu.addItem(.separator())
-        menu.addItem(NSMenuItem(title: "Quit MacTaskBuddy", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
+        menu.addItem(NSMenuItem(title: "Quit Task Buddy", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
 
         item.menu = menu
         statusItem = item
