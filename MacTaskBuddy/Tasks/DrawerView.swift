@@ -7,14 +7,14 @@ struct DrawerView: View {
     @Query(sort: \Project.createdAt) private var projects: [Project]
     @Environment(\.modelContext) private var modelContext
     @State private var newProjectName = ""
-    // Only one project's reminders show at a time; whichever is open is "the last active
-    // project" and is restored on next launch.
-    @State private var expandedProjectID: UUID?
+    // Any number of projects can have their reminders expanded at once; the whole set
+    // is restored on next launch.
+    @State private var expandedProjectIDs: Set<UUID>
 
     init(isExpanded: Binding<Bool>, isAddingProject: Binding<Bool>) {
         _isExpanded = isExpanded
         _isAddingProject = isAddingProject
-        _expandedProjectID = State(initialValue: AppStateStore.lastActiveProjectID)
+        _expandedProjectIDs = State(initialValue: AppStateStore.expandedProjectIDs)
     }
 
     var body: some View {
@@ -40,10 +40,14 @@ struct DrawerView: View {
                                 ProjectRow(
                                     project: project,
                                     isExpanded: Binding(
-                                        get: { expandedProjectID == project.id },
+                                        get: { expandedProjectIDs.contains(project.id) },
                                         set: { newValue in
-                                            expandedProjectID = newValue ? project.id : nil
-                                            AppStateStore.lastActiveProjectID = expandedProjectID
+                                            if newValue {
+                                                expandedProjectIDs.insert(project.id)
+                                            } else {
+                                                expandedProjectIDs.remove(project.id)
+                                            }
+                                            AppStateStore.expandedProjectIDs = expandedProjectIDs
                                         }
                                     )
                                 )

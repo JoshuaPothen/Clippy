@@ -13,7 +13,7 @@ enum AppStateStore {
         static let panelOriginX = "panelOriginX"
         static let panelOriginY = "panelOriginY"
         static let isDrawerExpanded = "isDrawerExpanded"
-        static let lastActiveProjectID = "lastActiveProjectID"
+        static let expandedProjectIDs = "expandedProjectIDs"
         static let pomodoroProgress = "pomodoroProgress"
         static let pomodoroSessionMinutes = "pomodoroSessionMinutes"
     }
@@ -35,9 +35,14 @@ enum AppStateStore {
         set { defaults.set(newValue, forKey: Key.isDrawerExpanded) }
     }
 
-    static var lastActiveProjectID: UUID? {
-        get { defaults.string(forKey: Key.lastActiveProjectID).flatMap(UUID.init) }
-        set { defaults.set(newValue?.uuidString, forKey: Key.lastActiveProjectID) }
+    /// Projects can now be expanded independently, so this persists the whole set
+    /// rather than a single "last active" one.
+    static var expandedProjectIDs: Set<UUID> {
+        get {
+            let strings = defaults.stringArray(forKey: Key.expandedProjectIDs) ?? []
+            return Set(strings.compactMap(UUID.init))
+        }
+        set { defaults.set(newValue.map(\.uuidString), forKey: Key.expandedProjectIDs) }
     }
 
     /// Restored as a paused snapshot only — a timer never silently resumes running after relaunch.
