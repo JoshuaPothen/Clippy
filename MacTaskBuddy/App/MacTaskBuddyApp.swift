@@ -25,6 +25,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var panel: BuddyPanel?
     private var statusItem: NSStatusItem?
     private var toggleVisibilityMenuItem: NSMenuItem?
+    private var clickThroughMenuItem: NSMenuItem?
+    private var pulsingAnimationMenuItem: NSMenuItem?
+    private var showCountdownMenuItem: NSMenuItem?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory)
@@ -50,15 +53,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         self.panel = panel
 
         setUpStatusItem()
-
-        NotificationCenter.default.addObserver(
-            forName: .buddyClickThroughToggled,
-            object: nil,
-            queue: .main
-        ) { [weak panel] note in
-            guard let enabled = note.object as? Bool else { return }
-            panel?.setClickThrough(enabled)
-        }
 
         NotificationCenter.default.addObserver(
             forName: .buddyDrawerToggled,
@@ -98,6 +92,26 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         toggleItem.target = self
         menu.addItem(toggleItem)
         menu.addItem(.separator())
+
+        let clickThroughItem = NSMenuItem(title: "Click-Through", action: #selector(toggleClickThrough), keyEquivalent: "")
+        clickThroughItem.target = self
+        clickThroughItem.state = .off
+        menu.addItem(clickThroughItem)
+        clickThroughMenuItem = clickThroughItem
+
+        let pulsingItem = NSMenuItem(title: "Pulsing Animation", action: #selector(togglePulsingAnimation), keyEquivalent: "")
+        pulsingItem.target = self
+        pulsingItem.state = AppStateStore.isPulsingAnimationEnabled ? .on : .off
+        menu.addItem(pulsingItem)
+        pulsingAnimationMenuItem = pulsingItem
+
+        let countdownItem = NSMenuItem(title: "Show Time Remaining", action: #selector(toggleShowCountdown), keyEquivalent: "")
+        countdownItem.target = self
+        countdownItem.state = AppStateStore.isShowingCountdown ? .on : .off
+        menu.addItem(countdownItem)
+        showCountdownMenuItem = countdownItem
+
+        menu.addItem(.separator())
         menu.addItem(NSMenuItem(title: "Quit MacTaskBuddy", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
 
         item.menu = menu
@@ -114,6 +128,25 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             panel.orderFrontRegardless()
             toggleVisibilityMenuItem?.title = "Hide Buddy"
         }
+    }
+
+    @objc private func toggleClickThrough() {
+        guard let panel else { return }
+        let newValue = !panel.ignoresMouseEvents
+        panel.setClickThrough(newValue)
+        clickThroughMenuItem?.state = newValue ? .on : .off
+    }
+
+    @objc private func togglePulsingAnimation() {
+        let newValue = !AppStateStore.isPulsingAnimationEnabled
+        AppStateStore.isPulsingAnimationEnabled = newValue
+        pulsingAnimationMenuItem?.state = newValue ? .on : .off
+    }
+
+    @objc private func toggleShowCountdown() {
+        let newValue = !AppStateStore.isShowingCountdown
+        AppStateStore.isShowingCountdown = newValue
+        showCountdownMenuItem?.state = newValue ? .on : .off
     }
 }
 

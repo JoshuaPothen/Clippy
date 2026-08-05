@@ -21,9 +21,22 @@ enum BuddyAnimationState: String {
 struct BuddyView: View {
     var state: BuddyAnimationState = .idle
 
+    // All the current placeholder clips are pulse/scale loops, so "disable pulsing
+    // animation" just means freeze on a static frame regardless of state for now.
+    @AppStorage("isPulsingAnimationEnabled") private var isPulsingAnimationEnabled = true
+
     var body: some View {
-        LottieView(animation: .named(state.rawValue))
-            .playing(loopMode: state.loopMode)
-            .frame(width: 160, height: 160)
+        Group {
+            if isPulsingAnimationEnabled {
+                LottieView(animation: .named(state.rawValue))
+                    .playing(loopMode: state.loopMode)
+            } else {
+                // Every placeholder clip's biggest/fully-scaled frame sits at the
+                // midpoint of its loop, so freeze there instead of frame 0 (smallest).
+                LottieView(animation: .named(state.rawValue))
+                    .currentProgress(0.5)
+            }
+        }
+        .frame(width: 160, height: 160)
     }
 }

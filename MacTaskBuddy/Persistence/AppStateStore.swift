@@ -16,6 +16,8 @@ enum AppStateStore {
         static let expandedProjectIDs = "expandedProjectIDs"
         static let pomodoroProgress = "pomodoroProgress"
         static let pomodoroSessionMinutes = "pomodoroSessionMinutes"
+        static let isPulsingAnimationEnabled = "isPulsingAnimationEnabled"
+        static let isShowingCountdown = "isShowingCountdown"
     }
 
     static var panelOrigin: CGPoint? {
@@ -57,5 +59,20 @@ enum AppStateStore {
             return stored > 0 ? stored : 25
         }
         set { defaults.set(newValue, forKey: Key.pomodoroSessionMinutes) }
+    }
+
+    // Read/written here from the menu bar (AppKit) and read in SwiftUI via matching
+    // @AppStorage keys — UserDefaults is the shared source of truth, no notification needed.
+    static var isPulsingAnimationEnabled: Bool {
+        get {
+            guard defaults.object(forKey: Key.isPulsingAnimationEnabled) != nil else { return true }
+            return defaults.bool(forKey: Key.isPulsingAnimationEnabled)
+        }
+        set { defaults.set(newValue, forKey: Key.isPulsingAnimationEnabled) }
+    }
+
+    static var isShowingCountdown: Bool {
+        get { defaults.bool(forKey: Key.isShowingCountdown) }
+        set { defaults.set(newValue, forKey: Key.isShowingCountdown) }
     }
 }

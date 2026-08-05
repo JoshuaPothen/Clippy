@@ -1,14 +1,15 @@
 import SwiftUI
 
-/// Double-tap toggles click-through so the behavior stays verifiable without a debugger.
 struct PanelContentView: View {
     @StateObject private var pomodoro: PomodoroModel
     @StateObject private var stateMachine: BuddyStateMachine
     @StateObject private var reminderWatcher: ReminderDueWatcher
     @Environment(\.modelContext) private var modelContext
-    @State private var clickThrough = false
     @State private var isDrawerExpanded: Bool
     @State private var isAddingProject = false
+    // Click-through now lives in the menu bar (AppDelegate) since it's an AppKit-level
+    // window property, not SwiftUI state.
+    @AppStorage("isShowingCountdown") private var isShowingCountdown = false
 
     private static let sessionPresets: [Double] = [5, 15, 25, 45]
 
@@ -30,14 +31,11 @@ struct PanelContentView: View {
                     .frame(width: 140, height: 140)
                 BuddyView(state: stateMachine.state)
                     .frame(width: 110, height: 110)
-            }
-            .contentShape(Rectangle())
-            .onTapGesture(count: 2) {
-                clickThrough.toggle()
-                NotificationCenter.default.post(
-                    name: .buddyClickThroughToggled,
-                    object: clickThrough
-                )
+                if isShowingCountdown {
+                    Text(remainingTimeText)
+                        .font(.system(size: 22, weight: .heavy, design: .rounded).monospacedDigit())
+                        .foregroundStyle(.white)
+                }
             }
 
             GlassPanel {
@@ -120,9 +118,14 @@ struct PanelContentView: View {
             reminderWatcher.stop()
         }
     }
+
+    private var remainingTimeText: String {
+        let remaining = max(0, pomodoro.sessionLength * (1 - pomodoro.progress))
+        let totalSeconds = Int(remaining.rounded())
+        return String(format: "%d:%02d", totalSeconds / 60, totalSeconds % 60)
+    }
 }
 
 extension Notification.Name {
-    static let buddyClickThroughToggled = Notification.Name("buddyClickThroughToggled")
     static let buddyDrawerToggled = Notification.Name("buddyDrawerToggled")
 }
