@@ -5,15 +5,15 @@ struct PanelContentView: View {
     // Short session for manual verification of the timer -> animation bridge.
     // Swap back to a real session length once session config UI exists.
     @StateObject private var pomodoro = PomodoroModel(sessionLength: 6)
+    @StateObject private var stateMachine = BuddyStateMachine()
     @State private var clickThrough = false
-    @State private var buddyState: BuddyAnimationState = .idle
 
     var body: some View {
         VStack(spacing: 12) {
             ZStack {
                 PomodoroRingView(progress: pomodoro.progress)
                     .frame(width: 140, height: 140)
-                BuddyView(state: buddyState)
+                BuddyView(state: stateMachine.state)
                     .frame(width: 110, height: 110)
             }
             .contentShape(Rectangle())
@@ -27,24 +27,35 @@ struct PanelContentView: View {
 
             HStack(spacing: 16) {
                 Button(pomodoro.isRunning ? "Pause" : "Start") {
-                    pomodoro.isRunning ? pomodoro.pause() : pomodoro.start()
+                    if pomodoro.isRunning {
+                        pomodoro.pause()
+                        stateMachine.pomodoroPausedOrReset()
+                    } else {
+                        pomodoro.start()
+                        stateMachine.pomodoroStarted()
+                    }
                 }
                 Button("Reset") {
                     pomodoro.reset()
-                    buddyState = .idle
+                    stateMachine.pomodoroPausedOrReset()
                 }
+            }
+
+            // Temporary manual triggers standing in for the reminder and idle-detection
+            // subsystems (Phases 5 and 6) so the state machine's remaining branches are
+            // verifiable now. Remove once those subsystems fire these events themselves.
+            HStack(spacing: 10) {
+                Button("Nag") { stateMachine.reminderDue() }
+                Button("Sleep") { stateMachine.idleTimeoutReached() }
+                Button("Wake") { stateMachine.userBecameActive() }
             }
         }
         .padding(16)
-        .frame(width: 200, height: 260)
+        .frame(width: 200, height: 300)
         .onChange(of: pomodoro.didComplete) { _, didComplete in
             guard didComplete else { return }
-            buddyState = .celebrating
-            Task {
-                try? await Task.sleep(for: .seconds(1))
-                buddyState = .idle
-                pomodoro.acknowledgeCompletion()
-            }
+            stateMachine.pomodoroCompleted()
+            pomodoro.acknowledgeCompletion()
         }
     }
 }

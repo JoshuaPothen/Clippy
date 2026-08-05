@@ -1,15 +1,17 @@
 import SwiftUI
 import Lottie
 
-/// The animation clip currently driving BuddyView. A real BuddyStateMachine (Phase 3)
-/// will map many more app events onto states like this.
+/// The animation clip currently driving BuddyView. BuddyStateMachine maps app events onto these.
 enum BuddyAnimationState: String {
     case idle
+    case focused
     case celebrating = "celebrate"
+    case nagging
+    case sleeping
 
     var loopMode: LottieLoopMode {
         switch self {
-        case .idle: .loop
+        case .idle, .focused, .nagging, .sleeping: .loop
         case .celebrating: .playOnce
         }
     }
