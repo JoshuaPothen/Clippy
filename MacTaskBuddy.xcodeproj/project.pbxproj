@@ -21,6 +21,7 @@
 		8F7C54D0EBA51690C185F38A /* DrawerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2D51CB87ECAA6B30A5EEFCA /* DrawerView.swift */; };
 		9667076267D5A127CF9E2D1E /* idle.json in Resources */ = {isa = PBXBuildFile; fileRef = EEBB6675D71A4C479528060C /* idle.json */; };
 		A72FAA544C5AB14B632EF0CA /* ReminderModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F3A60410813FF5DE173C42B /* ReminderModel.swift */; };
+		E785B7C96E2892C78A3D3C8B /* ReminderDueWatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DD977B9BF649E7ED94C90CD /* ReminderDueWatcher.swift */; };
 		EB53C53BC93D223ADE999B40 /* MacTaskBuddyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E83594E6576B8803846BFF8 /* MacTaskBuddyApp.swift */; };
 		EC59F2EF5A73D0120EA49C7F /* sleeping.json in Resources */ = {isa = PBXBuildFile; fileRef = 63B7A76573571C008F9A0842 /* sleeping.json */; };
 		ED76031491ABEC707ABD1C5D /* BuddyPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7ED4AE17B98B10A0AB776825 /* BuddyPanel.swift */; };
@@ -28,6 +29,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		0DD977B9BF649E7ED94C90CD /* ReminderDueWatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderDueWatcher.swift; sourceTree = "<group>"; };
 		1A2BD55852DF67290C973782 /* PanelContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanelContentView.swift; sourceTree = "<group>"; };
 		27B4BB4631ED9788A290585A /* PomodoroModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PomodoroModel.swift; sourceTree = "<group>"; };
 		592EB0880618F7D9423956E1 /* BuddyStateMachine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuddyStateMachine.swift; sourceTree = "<group>"; };
@@ -93,6 +95,7 @@
 			children = (
 				E2D51CB87ECAA6B30A5EEFCA /* DrawerView.swift */,
 				86F10361FBA3397D76AE85D0 /* ProjectModel.swift */,
+				0DD977B9BF649E7ED94C90CD /* ReminderDueWatcher.swift */,
 				5F3A60410813FF5DE173C42B /* ReminderModel.swift */,
 			);
 			name = Tasks;
@@ -244,6 +247,7 @@
 				73772AC04D6471F7EDE1C664 /* PomodoroModel.swift in Sources */,
 				84A1473B9F83438E7E9F2797 /* PomodoroRingView.swift in Sources */,
 				3A327852AB4AC2EBE04E7C8F /* ProjectModel.swift in Sources */,
+				E785B7C96E2892C78A3D3C8B /* ReminderDueWatcher.swift in Sources */,
 				A72FAA544C5AB14B632EF0CA /* ReminderModel.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

@@ -5,9 +5,17 @@ struct PanelContentView: View {
     // Short session for manual verification of the timer -> animation bridge.
     // Swap back to a real session length once session config UI exists.
     @StateObject private var pomodoro = PomodoroModel(sessionLength: 6)
-    @StateObject private var stateMachine = BuddyStateMachine()
+    @StateObject private var stateMachine: BuddyStateMachine
+    @StateObject private var reminderWatcher: ReminderDueWatcher
+    @Environment(\.modelContext) private var modelContext
     @State private var clickThrough = false
     @State private var isDrawerExpanded = false
+
+    init() {
+        let machine = BuddyStateMachine()
+        _stateMachine = StateObject(wrappedValue: machine)
+        _reminderWatcher = StateObject(wrappedValue: ReminderDueWatcher(stateMachine: machine))
+    }
 
     var body: some View {
         VStack(spacing: 12) {
@@ -42,11 +50,11 @@ struct PanelContentView: View {
                 }
             }
 
-            // Temporary manual triggers standing in for the reminder and idle-detection
-            // subsystems (Phases 5 and 6) so the state machine's remaining branches are
-            // verifiable now. Remove once those subsystems fire these events themselves.
+            // Temporary manual triggers standing in for the idle-detection subsystem
+            // (Phase 6) so the state machine's remaining branch is verifiable now.
+            // Remove once that subsystem fires these events itself. Reminder-due is
+            // no longer here — ReminderDueWatcher fires it for real.
             HStack(spacing: 10) {
-                Button("Nag") { stateMachine.reminderDue() }
                 Button("Sleep") { stateMachine.idleTimeoutReached() }
                 Button("Wake") { stateMachine.userBecameActive() }
             }
@@ -64,6 +72,12 @@ struct PanelContentView: View {
         }
         .onChange(of: isDrawerExpanded) { _, isExpanded in
             NotificationCenter.default.post(name: .buddyDrawerToggled, object: isExpanded)
+        }
+        .onAppear {
+            reminderWatcher.start(modelContext: modelContext)
+        }
+        .onDisappear {
+            reminderWatcher.stop()
         }
     }
 }

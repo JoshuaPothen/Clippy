@@ -1,4 +1,5 @@
 import SwiftUI
+import UserNotifications
 
 /// Non-activating panels never become key, which makes AppKit treat every click as a
 /// "first click" that only activates the window instead of reaching the control (e.g. Button).
@@ -25,6 +26,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory)
+        UNUserNotificationCenter.current().delegate = self
 
         let panel = BuddyPanel(contentRect: NSRect(
             x: 200,
@@ -56,5 +58,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             let height = isExpanded ? PanelLayout.expandedHeight : PanelLayout.collapsedHeight
             panel?.setContentHeight(height, animated: true)
         }
+    }
+}
+
+extension AppDelegate: UNUserNotificationCenterDelegate {
+    // Without this, the system suppresses banners while the app is frontmost —
+    // but this "app" is just a floating panel the user is meant to see them in front of.
+    func userNotificationCenter(
+        _ center: UNUserNotificationCenter,
+        willPresent notification: UNNotification
+    ) async -> UNNotificationPresentationOptions {
+        [.banner, .sound]
     }
 }

@@ -59,6 +59,8 @@ private struct ProjectRow: View {
     @Bindable var project: Project
     @Environment(\.modelContext) private var modelContext
     @State private var newReminderText = ""
+    @State private var hasDueDate = false
+    @State private var dueDate = Self.defaultDueDate()
     @State private var isExpanded = false
 
     var body: some View {
@@ -67,11 +69,19 @@ private struct ProjectRow: View {
                 ForEach(project.reminders) { reminder in
                     ReminderRow(reminder: reminder)
                 }
+
                 HStack {
                     TextField("New reminder", text: $newReminderText)
                         .textFieldStyle(.roundedBorder)
                     Button("Add", action: addReminder)
                         .disabled(trimmedReminderText.isEmpty)
+                }
+
+                Toggle("Remind me", isOn: $hasDueDate)
+                if hasDueDate {
+                    DatePicker("", selection: $dueDate, displayedComponents: [.date, .hourAndMinute])
+                        .datePickerStyle(.compact)
+                        .labelsHidden()
                 }
             }
             .padding(.leading, 8)
@@ -93,10 +103,16 @@ private struct ProjectRow: View {
         newReminderText.trimmingCharacters(in: .whitespaces)
     }
 
+    private static func defaultDueDate() -> Date {
+        Calendar.current.date(byAdding: .minute, value: 1, to: Date()) ?? Date().addingTimeInterval(60)
+    }
+
     private func addReminder() {
         guard !trimmedReminderText.isEmpty else { return }
-        modelContext.insert(Reminder(text: trimmedReminderText, project: project))
+        modelContext.insert(Reminder(text: trimmedReminderText, dueDate: hasDueDate ? dueDate : nil, project: project))
         newReminderText = ""
+        hasDueDate = false
+        dueDate = Self.defaultDueDate()
     }
 }
 
@@ -113,9 +129,16 @@ private struct ReminderRow: View {
             }
             .buttonStyle(.plain)
 
-            Text(reminder.text)
-                .strikethrough(reminder.isCompleted)
-                .foregroundStyle(reminder.isCompleted ? .secondary : .primary)
+            VStack(alignment: .leading, spacing: 0) {
+                Text(reminder.text)
+                    .strikethrough(reminder.isCompleted)
+                    .foregroundStyle(reminder.isCompleted ? .secondary : .primary)
+                if let dueDate = reminder.dueDate {
+                    Text(dueDate, style: .time)
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                }
+            }
 
             Spacer()
 
