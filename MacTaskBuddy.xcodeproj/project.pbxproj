@@ -22,6 +22,7 @@
 		8F7C54D0EBA51690C185F38A /* DrawerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2D51CB87ECAA6B30A5EEFCA /* DrawerView.swift */; };
 		9667076267D5A127CF9E2D1E /* idle.json in Resources */ = {isa = PBXBuildFile; fileRef = EEBB6675D71A4C479528060C /* idle.json */; };
 		A72FAA544C5AB14B632EF0CA /* ReminderModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F3A60410813FF5DE173C42B /* ReminderModel.swift */; };
+		E02EE06CB3AABC170006136F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9F90A95890F8B70D8B3FAF4E /* Assets.xcassets */; };
 		E785B7C96E2892C78A3D3C8B /* ReminderDueWatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DD977B9BF649E7ED94C90CD /* ReminderDueWatcher.swift */; };
 		EB4918D3C5072FE35FA38CD9 /* AppStateStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24CA6D1537F5BA422FD606E8 /* AppStateStore.swift */; };
 		EB53C53BC93D223ADE999B40 /* MacTaskBuddyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E83594E6576B8803846BFF8 /* MacTaskBuddyApp.swift */; };
@@ -45,6 +46,7 @@
 		86F10361FBA3397D76AE85D0 /* ProjectModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectModel.swift; sourceTree = "<group>"; };
 		997A3CA039E8D97977546A90 /* focused.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = focused.json; sourceTree = "<group>"; };
 		9E83594E6576B8803846BFF8 /* MacTaskBuddyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacTaskBuddyApp.swift; sourceTree = "<group>"; };
+		9F90A95890F8B70D8B3FAF4E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A87630D00532AAE94D8DC547 /* PomodoroRingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PomodoroRingView.swift; sourceTree = "<group>"; };
 		BBB827ACCCE75D57F4BC6447 /* PanelLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanelLayout.swift; sourceTree = "<group>"; };
 		E2D51CB87ECAA6B30A5EEFCA /* DrawerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DrawerView.swift; sourceTree = "<group>"; };
@@ -158,6 +160,7 @@
 		D6C1913BBB15D27D8EB1C62A /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				9F90A95890F8B70D8B3FAF4E /* Assets.xcassets */,
 			);
 			name = Resources;
 			path = MacTaskBuddy/Resources;
@@ -227,6 +230,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				E02EE06CB3AABC170006136F /* Assets.xcassets in Resources */,
 				7B57989979BF029155CAFB60 /* celebrate.json in Resources */,
 				4B51E674972DA6C14048BD2F /* focused.json in Resources */,
 				9667076267D5A127CF9E2D1E /* idle.json in Resources */,
