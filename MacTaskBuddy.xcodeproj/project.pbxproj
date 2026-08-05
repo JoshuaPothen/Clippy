@@ -22,6 +22,7 @@
 		9667076267D5A127CF9E2D1E /* idle.json in Resources */ = {isa = PBXBuildFile; fileRef = EEBB6675D71A4C479528060C /* idle.json */; };
 		A72FAA544C5AB14B632EF0CA /* ReminderModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F3A60410813FF5DE173C42B /* ReminderModel.swift */; };
 		E785B7C96E2892C78A3D3C8B /* ReminderDueWatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DD977B9BF649E7ED94C90CD /* ReminderDueWatcher.swift */; };
+		EB4918D3C5072FE35FA38CD9 /* AppStateStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24CA6D1537F5BA422FD606E8 /* AppStateStore.swift */; };
 		EB53C53BC93D223ADE999B40 /* MacTaskBuddyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E83594E6576B8803846BFF8 /* MacTaskBuddyApp.swift */; };
 		EC59F2EF5A73D0120EA49C7F /* sleeping.json in Resources */ = {isa = PBXBuildFile; fileRef = 63B7A76573571C008F9A0842 /* sleeping.json */; };
 		ED76031491ABEC707ABD1C5D /* BuddyPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7ED4AE17B98B10A0AB776825 /* BuddyPanel.swift */; };
@@ -31,6 +32,7 @@
 /* Begin PBXFileReference section */
 		0DD977B9BF649E7ED94C90CD /* ReminderDueWatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderDueWatcher.swift; sourceTree = "<group>"; };
 		1A2BD55852DF67290C973782 /* PanelContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanelContentView.swift; sourceTree = "<group>"; };
+		24CA6D1537F5BA422FD606E8 /* AppStateStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStateStore.swift; sourceTree = "<group>"; };
 		27B4BB4631ED9788A290585A /* PomodoroModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PomodoroModel.swift; sourceTree = "<group>"; };
 		592EB0880618F7D9423956E1 /* BuddyStateMachine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuddyStateMachine.swift; sourceTree = "<group>"; };
 		5CCFF12018688B8DA4877471 /* celebrate.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = celebrate.json; sourceTree = "<group>"; };
@@ -84,6 +86,7 @@
 		A8980E0BCF6B2CA92B24F8E0 /* Persistence */ = {
 			isa = PBXGroup;
 			children = (
+				24CA6D1537F5BA422FD606E8 /* AppStateStore.swift */,
 				E5D17D20426DFF29F522F64F /* DataStore.swift */,
 			);
 			name = Persistence;
@@ -236,6 +239,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				EB4918D3C5072FE35FA38CD9 /* AppStateStore.swift in Sources */,
 				ED76031491ABEC707ABD1C5D /* BuddyPanel.swift in Sources */,
 				291FA70E54B88BA88A8605AC /* BuddyStateMachine.swift in Sources */,
 				2D5A4A3D1BC59F443229F1A5 /* BuddyView.swift in Sources */,

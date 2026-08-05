@@ -23,22 +23,29 @@ struct MacTaskBuddyApp: App {
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private var panel: BuddyPanel?
+    private var statusItem: NSStatusItem?
+    private var toggleVisibilityMenuItem: NSMenuItem?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory)
         UNUserNotificationCenter.current().delegate = self
 
-        let panel = BuddyPanel(contentRect: NSRect(
-            x: 200,
-            y: 160,
+        let isDrawerExpanded = AppStateStore.isDrawerExpanded
+        let panelSize = CGSize(
             width: PanelLayout.width,
-            height: PanelLayout.collapsedHeight
-        ))
+            height: isDrawerExpanded ? PanelLayout.expandedHeight : PanelLayout.collapsedHeight
+        )
+        let origin = Self.restorableOrigin(size: panelSize)
+
+        let panel = BuddyPanel(contentRect: NSRect(origin: origin, size: panelSize))
         panel.contentView = FirstClickHostingView(
             rootView: PanelContentView().modelContainer(DataStore.container)
         )
+        panel.delegate = self
         panel.orderFrontRegardless()
         self.panel = panel
+
+        setUpStatusItem()
 
         NotificationCenter.default.addObserver(
             forName: .buddyClickThroughToggled,
@@ -58,6 +65,58 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             let height = isExpanded ? PanelLayout.expandedHeight : PanelLayout.collapsedHeight
             panel?.setContentHeight(height, animated: true)
         }
+    }
+
+    func applicationWillTerminate(_ notification: Notification) {
+        if let panel {
+            AppStateStore.panelOrigin = panel.frame.origin
+        }
+    }
+
+    /// Falls back to the default spot if nothing was saved, or if the saved position
+    /// no longer lands on any connected screen (e.g. an external display was unplugged).
+    private static func restorableOrigin(size: CGSize) -> CGPoint {
+        let fallback = CGPoint(x: 200, y: 160)
+        guard let saved = AppStateStore.panelOrigin else { return fallback }
+        let savedFrame = CGRect(origin: saved, size: size)
+        let isOnScreen = NSScreen.screens.contains { $0.frame.intersects(savedFrame) }
+        return isOnScreen ? saved : fallback
+    }
+
+    private func setUpStatusItem() {
+        let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
+        let icon = NSImage(systemSymbolName: "face.smiling", accessibilityDescription: "MacTaskBuddy")
+        icon?.isTemplate = true
+        item.button?.image = icon
+
+        let menu = NSMenu()
+        let toggleItem = NSMenuItem(title: "Hide Buddy", action: #selector(toggleBuddyVisibility), keyEquivalent: "")
+        toggleItem.target = self
+        menu.addItem(toggleItem)
+        menu.addItem(.separator())
+        menu.addItem(NSMenuItem(title: "Quit MacTaskBuddy", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
+
+        item.menu = menu
+        statusItem = item
+        toggleVisibilityMenuItem = toggleItem
+    }
+
+    @objc private func toggleBuddyVisibility() {
+        guard let panel else { return }
+        if panel.isVisible {
+            panel.orderOut(nil)
+            toggleVisibilityMenuItem?.title = "Show Buddy"
+        } else {
+            panel.orderFrontRegardless()
+            toggleVisibilityMenuItem?.title = "Hide Buddy"
+        }
+    }
+}
+
+extension AppDelegate: NSWindowDelegate {
+    func windowDidMove(_ notification: Notification) {
+        guard let window = notification.object as? NSWindow else { return }
+        AppStateStore.panelOrigin = window.frame.origin
     }
 }
 

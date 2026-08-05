@@ -4,17 +4,19 @@ import SwiftUI
 struct PanelContentView: View {
     // Short session for manual verification of the timer -> animation bridge.
     // Swap back to a real session length once session config UI exists.
-    @StateObject private var pomodoro = PomodoroModel(sessionLength: 6)
+    @StateObject private var pomodoro: PomodoroModel
     @StateObject private var stateMachine: BuddyStateMachine
     @StateObject private var reminderWatcher: ReminderDueWatcher
     @Environment(\.modelContext) private var modelContext
     @State private var clickThrough = false
-    @State private var isDrawerExpanded = false
+    @State private var isDrawerExpanded: Bool
 
     init() {
         let machine = BuddyStateMachine()
         _stateMachine = StateObject(wrappedValue: machine)
         _reminderWatcher = StateObject(wrappedValue: ReminderDueWatcher(stateMachine: machine))
+        _pomodoro = StateObject(wrappedValue: PomodoroModel(sessionLength: 6, initialProgress: AppStateStore.pomodoroProgress))
+        _isDrawerExpanded = State(initialValue: AppStateStore.isDrawerExpanded)
     }
 
     var body: some View {
@@ -50,10 +52,9 @@ struct PanelContentView: View {
                 }
             }
 
-            // Temporary manual triggers standing in for the idle-detection subsystem
-            // (Phase 6) so the state machine's remaining branch is verifiable now.
-            // Remove once that subsystem fires these events itself. Reminder-due is
-            // no longer here — ReminderDueWatcher fires it for real.
+            // Global idle-detection needs Accessibility permission and is out of scope
+            // for v1 (see plan Phase 6 notes), so Sleep/Wake stay as manual stand-ins
+            // for that branch of the state machine rather than a temporary placeholder.
             HStack(spacing: 10) {
                 Button("Sleep") { stateMachine.idleTimeoutReached() }
                 Button("Wake") { stateMachine.userBecameActive() }
@@ -72,6 +73,10 @@ struct PanelContentView: View {
         }
         .onChange(of: isDrawerExpanded) { _, isExpanded in
             NotificationCenter.default.post(name: .buddyDrawerToggled, object: isExpanded)
+            AppStateStore.isDrawerExpanded = isExpanded
+        }
+        .onChange(of: pomodoro.progress) { _, progress in
+            AppStateStore.pomodoroProgress = progress
         }
         .onAppear {
             reminderWatcher.start(modelContext: modelContext)

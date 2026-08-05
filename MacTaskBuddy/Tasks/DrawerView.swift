@@ -6,6 +6,14 @@ struct DrawerView: View {
     @Query(sort: \Project.createdAt) private var projects: [Project]
     @Environment(\.modelContext) private var modelContext
     @State private var newProjectName = ""
+    // Only one project's reminders show at a time; whichever is open is "the last active
+    // project" and is restored on next launch.
+    @State private var expandedProjectID: UUID?
+
+    init(isExpanded: Binding<Bool>) {
+        _isExpanded = isExpanded
+        _expandedProjectID = State(initialValue: AppStateStore.lastActiveProjectID)
+    }
 
     var body: some View {
         VStack(spacing: 8) {
@@ -34,7 +42,16 @@ struct DrawerView: View {
                     ScrollView {
                         VStack(alignment: .leading, spacing: 4) {
                             ForEach(projects) { project in
-                                ProjectRow(project: project)
+                                ProjectRow(
+                                    project: project,
+                                    isExpanded: Binding(
+                                        get: { expandedProjectID == project.id },
+                                        set: { newValue in
+                                            expandedProjectID = newValue ? project.id : nil
+                                            AppStateStore.lastActiveProjectID = expandedProjectID
+                                        }
+                                    )
+                                )
                             }
                         }
                     }
@@ -57,11 +74,11 @@ struct DrawerView: View {
 
 private struct ProjectRow: View {
     @Bindable var project: Project
+    @Binding var isExpanded: Bool
     @Environment(\.modelContext) private var modelContext
     @State private var newReminderText = ""
     @State private var hasDueDate = false
     @State private var dueDate = Self.defaultDueDate()
-    @State private var isExpanded = false
 
     var body: some View {
         DisclosureGroup(isExpanded: $isExpanded) {

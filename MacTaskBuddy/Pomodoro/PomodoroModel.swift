@@ -12,8 +12,12 @@ final class PomodoroModel: ObservableObject {
     private var elapsed: TimeInterval = 0
     private let tickInterval: TimeInterval = 0.1
 
-    init(sessionLength: TimeInterval = 25 * 60) {
+    /// initialProgress restores a paused snapshot from a prior launch — it never
+    /// implies isRunning, so a timer never silently resumes counting on its own.
+    init(sessionLength: TimeInterval = 25 * 60, initialProgress: Double = 0) {
         self.sessionLength = sessionLength
+        self.progress = initialProgress
+        self.elapsed = initialProgress * sessionLength
     }
 
     func start() {

@@ -1,0 +1,47 @@
+import Foundation
+import CoreGraphics
+
+/// Lightweight UI/session state persisted across launches via UserDefaults. Domain data
+/// (Project/Reminder) lives in SwiftData; this is for things about the window and current
+/// session that don't belong in that data model.
+enum AppStateStore {
+    // UserDefaults is documented as thread-safe for get/set; this app only ever
+    // touches it from the main actor in practice, but that's not statically provable.
+    nonisolated(unsafe) private static let defaults = UserDefaults.standard
+
+    private enum Key {
+        static let panelOriginX = "panelOriginX"
+        static let panelOriginY = "panelOriginY"
+        static let isDrawerExpanded = "isDrawerExpanded"
+        static let lastActiveProjectID = "lastActiveProjectID"
+        static let pomodoroProgress = "pomodoroProgress"
+    }
+
+    static var panelOrigin: CGPoint? {
+        get {
+            guard defaults.object(forKey: Key.panelOriginX) != nil else { return nil }
+            return CGPoint(x: defaults.double(forKey: Key.panelOriginX), y: defaults.double(forKey: Key.panelOriginY))
+        }
+        set {
+            guard let newValue else { return }
+            defaults.set(newValue.x, forKey: Key.panelOriginX)
+            defaults.set(newValue.y, forKey: Key.panelOriginY)
+        }
+    }
+
+    static var isDrawerExpanded: Bool {
+        get { defaults.bool(forKey: Key.isDrawerExpanded) }
+        set { defaults.set(newValue, forKey: Key.isDrawerExpanded) }
+    }
+
+    static var lastActiveProjectID: UUID? {
+        get { defaults.string(forKey: Key.lastActiveProjectID).flatMap(UUID.init) }
+        set { defaults.set(newValue?.uuidString, forKey: Key.lastActiveProjectID) }
+    }
+
+    /// Restored as a paused snapshot only — a timer never silently resumes running after relaunch.
+    static var pomodoroProgress: Double {
+        get { defaults.double(forKey: Key.pomodoroProgress) }
+        set { defaults.set(newValue, forKey: Key.pomodoroProgress) }
+    }
+}
