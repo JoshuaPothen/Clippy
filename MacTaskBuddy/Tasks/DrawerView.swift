@@ -34,21 +34,19 @@ struct DrawerView: View {
                         }
                     }
 
-                    GlassPanel {
-                        ScrollView {
-                            VStack(alignment: .leading, spacing: 4) {
-                                ForEach(projects) { project in
-                                    ProjectRow(
-                                        project: project,
-                                        isExpanded: Binding(
-                                            get: { expandedProjectID == project.id },
-                                            set: { newValue in
-                                                expandedProjectID = newValue ? project.id : nil
-                                                AppStateStore.lastActiveProjectID = expandedProjectID
-                                            }
-                                        )
+                    ScrollView {
+                        VStack(spacing: 8) {
+                            ForEach(projects) { project in
+                                ProjectRow(
+                                    project: project,
+                                    isExpanded: Binding(
+                                        get: { expandedProjectID == project.id },
+                                        set: { newValue in
+                                            expandedProjectID = newValue ? project.id : nil
+                                            AppStateStore.lastActiveProjectID = expandedProjectID
+                                        }
                                     )
-                                }
+                                )
                             }
                         }
                     }
@@ -80,52 +78,48 @@ private struct ProjectRow: View {
     @State private var dueDate = Self.defaultDueDate()
 
     var body: some View {
-        DisclosureGroup(isExpanded: $isExpanded) {
-            VStack(alignment: .leading, spacing: 4) {
-                ForEach(project.reminders) { reminder in
-                    ReminderRow(reminder: reminder)
-                }
+        GlassPanel {
+            DisclosureGroup(isExpanded: $isExpanded) {
+                VStack(alignment: .leading, spacing: 4) {
+                    ForEach(project.reminders) { reminder in
+                        ReminderRow(reminder: reminder)
+                    }
 
+                    if isAddingReminder {
+                        HStack {
+                            TextField("New reminder", text: $newReminderText)
+                                .textFieldStyle(.roundedBorder)
+                                .onSubmit(addReminder)
+                            GlassIconButton(systemName: "checkmark", action: addReminder)
+                            GlassIconButton(systemName: "xmark") {
+                                isAddingReminder = false
+                                newReminderText = ""
+                                hasDueDate = false
+                                dueDate = Self.defaultDueDate()
+                            }
+                        }
+
+                        Toggle("Remind me", isOn: $hasDueDate)
+                        if hasDueDate {
+                            DatePicker("", selection: $dueDate, displayedComponents: [.date, .hourAndMinute])
+                                .datePickerStyle(.compact)
+                                .labelsHidden()
+                        }
+                    }
+                }
+                .padding(.leading, 8)
+                .padding(.top, 4)
+            } label: {
                 HStack {
-                    if isAddingReminder {
-                        TextField("New reminder", text: $newReminderText)
-                            .textFieldStyle(.roundedBorder)
-                            .onSubmit(addReminder)
+                    Text(project.name)
+                    Spacer()
+                    GlassIconButton(systemName: "plus") {
+                        isExpanded = true
+                        isAddingReminder = true
                     }
-                    GlassIconButton(systemName: isAddingReminder ? "checkmark" : "plus") {
-                        if isAddingReminder {
-                            addReminder()
-                        } else {
-                            isAddingReminder = true
-                        }
+                    GlassIconButton(systemName: "trash") {
+                        modelContext.delete(project)
                     }
-                    if isAddingReminder {
-                        GlassIconButton(systemName: "xmark") {
-                            isAddingReminder = false
-                            newReminderText = ""
-                            hasDueDate = false
-                            dueDate = Self.defaultDueDate()
-                        }
-                    }
-                }
-
-                if isAddingReminder {
-                    Toggle("Remind me", isOn: $hasDueDate)
-                    if hasDueDate {
-                        DatePicker("", selection: $dueDate, displayedComponents: [.date, .hourAndMinute])
-                            .datePickerStyle(.compact)
-                            .labelsHidden()
-                    }
-                }
-            }
-            .padding(.leading, 8)
-            .padding(.top, 4)
-        } label: {
-            HStack {
-                Text(project.name)
-                Spacer()
-                GlassIconButton(systemName: "trash") {
-                    modelContext.delete(project)
                 }
             }
         }
@@ -139,13 +133,14 @@ private struct ProjectRow: View {
         Calendar.current.date(byAdding: .minute, value: 1, to: Date()) ?? Date().addingTimeInterval(60)
     }
 
+    // Field stays open after adding — only the X button closes it — so several
+    // reminders can be added back-to-back without re-opening it each time.
     private func addReminder() {
         guard !trimmedReminderText.isEmpty else { return }
         modelContext.insert(Reminder(text: trimmedReminderText, dueDate: hasDueDate ? dueDate : nil, project: project))
         newReminderText = ""
         hasDueDate = false
         dueDate = Self.defaultDueDate()
-        isAddingReminder = false
     }
 }
 
